@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Good Morning, My Love 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --pink:#FFB5C8;--deep-pink:#FF6B9D;--rose:#FF4D79;
+  --gold:#FFD700;--soft-gold:#F5C842;--cream:#FFF9F0;
+  --lavender:#E8D5F5;--deep-lav:#C9A8E8;--trunk:#6B3A1F;
+  --green-l:#82CA88;--green-m:#5A9E5F;--green-d:#3D7542;
+}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{font-family:"Cormorant Garamond",Georgia,serif;background:#1a0a2e;cursor:none;}
+
+/* Custom cursor */
+#cursor{position:fixed;width:20px;height:20px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;}
+#cursor::before{content:"🌸";font-size:16px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
+
+/* Loading */
+#loading{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 60%,#3D1545 0%,#1a0a2e 100%);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.5s ease,transform 1.5s ease;}
+#loading.fade-out{opacity:0;transform:scale(1.08);pointer-events:none;}
+.load-petals{display:flex;gap:15px;margin-bottom:25px;}
+.load-petal{font-size:1.8rem;animation:petalSpin 3s ease-in-out infinite;animation-delay:calc(var(--i)*.15s);}
+@keyframes petalSpin{0%,100%{transform:rotate(-15deg) scale(1);}50%{transform:rotate(15deg) scale(1.2);}}
+.load-title{font-family:"Dancing Script",cursive;font-size:clamp(2rem,6vw,3.5rem);color:#FFD700;text-shadow:0 0 30px rgba(255,215,0,.7),0 0 60px rgba(255,150,0,.3);margin-bottom:8px;animation:glow 2s ease-in-out infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 20px rgba(255,215,0,.6);}to{text-shadow:0 0 40px rgba(255,215,0,1),0 0 80px rgba(255,165,0,.5);}}
+.load-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(.9rem,2vw,1.2rem);color:#FFB5C8;margin-bottom:35px;opacity:.9;}
+.load-bar{width:220px;height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;}
+.load-fill{height:100%;background:linear-gradient(90deg,#FFB5C8,#FFD700,#FFB5C8);background-size:200%;animation:fillAnim 3s ease-in-out forwards,shimmer 1.5s linear infinite;}
+@keyframes fillAnim{from{width:0%;}to{width:100%;}}
+@keyframes shimmer{from{background-position:200% 0;}to{background-position:-200% 0;}}
+
+/* Garden */
+#garden{position:fixed;inset:0;overflow:hidden;}
+
+/* Sky */
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#1a0a2e 0%,#3D1545 7%,#6B2D8B 17%,#C2539B 28%,#F4845F 39%,#FFB347 50%,#FFD97D 60%,#FFF3B0 70%,#FFEFD5 80%,rgba(255,239,213,.6) 90%,rgba(255,249,240,.3) 100%);opacity:0;animation:skyFade 3s ease-out 1.5s forwards;}
+@keyframes skyFade{from{opacity:0;}to{opacity:1;}}
+
+/* Sun */
+#sun{position:absolute;left:50%;width:clamp(80px,12vw,130px);height:clamp(80px,12vw,130px);border-radius:50%;background:radial-gradient(circle,#FFFDE7 0%,#FFE566 30%,#FFB300 65%,rgba(255,140,0,0) 100%);filter:blur(2px);opacity:0;animation:sunRise 10s cubic-bezier(.25,.46,.45,.94) 2s forwards;}
+@keyframes sunRise{0%{top:68%;left:50%;transform:translateX(-50%) scale(.7);opacity:0;}30%{opacity:.8;}100%{top:28%;left:50%;transform:translateX(-50%) scale(1);opacity:1;}}
+#sun-halo{position:absolute;left:50%;width:clamp(160px,24vw,260px);height:clamp(160px,24vw,260px);border-radius:50%;background:radial-gradient(circle,rgba(255,220,0,.25) 0%,rgba(255,165,0,.1) 50%,transparent 70%);filter:blur(8px);top:20%;transform:translateX(-50%);animation:sunRise 10s cubic-bezier(.25,.46,.45,.94) 2s forwards,haloBreath 4s ease-in-out 12s infinite alternate;}
+@keyframes haloBreath{from{opacity:.6;}to{opacity:1;}}
+
+/* Sun rays */
+#sun-rays{position:absolute;left:50%;top:28%;width:clamp(250px,45vw,500px);height:clamp(250px,45vw,500px);transform:translate(-50%,-50%);opacity:0;animation:raysAppear 10s 2s forwards,raysSpin 40s linear 14s infinite;}
+@keyframes raysAppear{0%,40%{opacity:0;}100%{opacity:.3;}}
+@keyframes raysSpin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+.sun-ray{position:absolute;top:50%;left:50%;height:2px;background:linear-gradient(90deg,rgba(255,215,0,.9),rgba(255,215,0,0));transform-origin:0 50%;}
+
+/* Stars (visible at start) */
+.star{position:absolute;border-radius:50%;background:#FFF;animation:starTwinkle linear infinite;}
+@keyframes starTwinkle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.2;transform:scale(.5);}}
+
+/* Clouds */
+.cloud{position:absolute;animation:cloudFloat linear infinite;}
+@keyframes cloudFloat{0%{transform:translateX(-150px);}100%{transform:translateX(110vw);}}
+.cloud-body{background:rgba(255,245,235,.55);border-radius:50px;filter:blur(5px);position:relative;}
+.cloud-bump{position:absolute;background:rgba(255,245,235,.55);border-radius:50%;filter:blur(3px);}
+
+/* Ground */
+#ground{position:absolute;bottom:0;left:0;width:100%;height:44%;}
+#ground-base{position:absolute;inset:0;background:linear-gradient(180deg,#82CA88 0%,#5FA864 18%,#4A9050 55%,#3A7840 100%);}
+#ground-curve{position:absolute;top:-28px;left:-5%;width:110%;height:65px;background:#82CA88;border-radius:50%;}
+
+/* Hills bg */
+.bg-hill{position:absolute;border-radius:50%;background:linear-gradient(180deg,#8FCA93 0%,#6BAD72 100%);opacity:.65;}
+
+/* Cherry trees */
+.ctree{position:absolute;bottom:44%;}
+.ctree.left{left:1%;}
+.ctree.right{right:1%;}
+
+/* Enchanted center tree */
+#etree-wrap{position:absolute;bottom:44%;left:50%;transform:translateX(-50%);z-index:5;}
+
+/* Flowers */
+.fw{position:absolute;cursor:pointer;z-index:6;transition:transform .3s ease;}
+.fw:hover{transform:scale(1.25) rotate(5deg);}
+.fw-sway{animation:sway 2.8s ease-in-out infinite;transform-origin:bottom center;}
+@keyframes sway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+.ftip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) scale(0);background:rgba(255,249,240,.97);backdrop-filter:blur(10px);border:1px solid rgba(194,83,155,.3);border-radius:12px;padding:10px 14px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.92rem;color:#4A3040;width:220px;text-align:center;pointer-events:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;z-index:20;box-shadow:0 5px 20px rgba(0,0,0,.12);white-space:normal;}
+.fw:hover .ftip{transform:translateX(-50%) scale(1);opacity:1;}
+
+/* Hidden envelopes */
+.henv{position:absolute;cursor:pointer;z-index:7;animation:envFloat ease-in-out infinite;}
+@keyframes envFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-8px) rotate(var(--r,0deg));}}
+.henv:hover{filter:drop-shadow(0 0 12px rgba(255,215,0,.9))!important;transform:scale(1.25)!important;}
+.henv.found{opacity:0;pointer-events:none;transform:scale(0) rotate(360deg)!important;transition:all .6s ease;}
+.henv.hint::after{content:"✨";position:absolute;top:-12px;right:-8px;font-size:12px;animation:hintSpark 2s ease-in-out infinite;}
+@keyframes hintSpark{0%,100%{transform:translateY(0) scale(1);opacity:1;}50%{transform:translateY(-8px) scale(1.3);opacity:.6;}}
+
+/* Main butterfly */
+#mbfly{position:fixed;z-index:48;pointer-events:none;}
+#mbfly.settled{animation:bflySettle 3.5s ease-in-out infinite;}
+@keyframes bflySettle{0%,100%{transform:rotate(-5deg) translateY(0);}50%{transform:rotate(5deg) translateY(-12px);}}
+.bsvg .wl,.bsvg .wr{animation:wings .28s ease-in-out infinite alternate;transform-origin:center center;}
+.bsvg .wr{animation-direction:alternate-reverse;}
+@keyframes wings{from{transform:scaleX(1);}to{transform:scaleX(.15);}}
+
+/* Main envelope */
+#menv-wrap{position:fixed;z-index:46;cursor:pointer;display:none;animation:envPulse 2.2s ease-in-out infinite;}
+#menv-wrap.show{display:block;}
+@keyframes envPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(255,215,0,.5));transform:scale(1);}50%{filter:drop-shadow(0 0 28px rgba(255,215,0,.95));transform:scale(1.06);}}
+.menv-hint{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-family:"Dancing Script",cursive;font-size:13px;color:#FFD700;white-space:nowrap;text-shadow:0 0 10px rgba(255,215,0,.8);animation:hintBob 1.5s ease-in-out infinite;}
+@keyframes hintBob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-5px);}}
+
+/* Mouse butterfly */
+#cursor-bfly{position:fixed;z-index:60;pointer-events:none;opacity:.75;}
+
+/* Particles */
+#pcanvas{position:fixed;inset:0;pointer-events:none;z-index:9;}
+
+/* === UI === */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:30;}
+#music-btn{position:fixed;top:18px;right:18px;pointer-events:all;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1.5px solid rgba(255,215,0,.4);color:#FFD700;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:100;transition:all .3s;box-shadow:0 0 15px rgba(255,215,0,.2);}
+#music-btn:hover{background:rgba(255,215,0,.2);transform:scale(1.12);box-shadow:0 0 25px rgba(255,215,0,.5);}
+#prog-wrap{position:fixed;bottom:65px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:100;background:rgba(20,10,35,.45);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.3);border-radius:30px;padding:7px 18px;display:flex;align-items:center;gap:10px;}
+#prog-txt{font-family:"Dancing Script",cursive;font-size:13px;color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,.5);white-space:nowrap;}
+.pf{font-size:11px;filter:grayscale(1);transition:filter .5s,transform .5s;}
+.pf.lit{filter:grayscale(0);transform:scale(1.4);}
+#gtitle{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;pointer-events:none;text-align:center;}
+#gtitle h1{font-family:"Dancing Script",cursive;font-size:clamp(1.4rem,3.5vw,2.2rem);color:#FFD700;text-shadow:0 2px 20px rgba(255,215,0,.65);white-space:nowrap;}
+#gtitle p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(.75rem,1.6vw,1rem);color:#FFE4E1;text-shadow:0 1px 10px rgba(255,165,0,.5);}
+#hint-bar{position:fixed;top:82px;left:50%;transform:translateX(-50%);font-family:"Dancing Script",cursive;font-size:clamp(.7rem,1.6vw,.95rem);color:rgba(255,220,180,.75);z-index:100;pointer-events:none;text-align:center;text-shadow:0 1px 8px rgba(255,130,0,.3);}
+
+/* Bottom buttons */
+#btns{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:90;pointer-events:all;flex-wrap:wrap;justify-content:center;}
+.sbtn{background:rgba(20,10,35,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.35);border-radius:22px;padding:9px 16px;font-family:"Dancing Script",cursive;font-size:13px;color:#FFD700;cursor:pointer;transition:all .3s;text-shadow:0 0 8px rgba(255,215,0,.35);white-space:nowrap;}
+.sbtn:hover{background:rgba(255,215,0,.18);transform:translateY(-3px);box-shadow:0 5px 18px rgba(255,215,0,.28);}
+
+/* === MODALS === */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s ease;padding:16px;}
+.moverlay.open{opacity:1;pointer-events:all;}
+.mcard{position:relative;max-width:min(650px,95vw);max-height:90vh;overflow-y:auto;background:linear-gradient(135deg,rgba(255,249,240,.97) 0%,rgba(255,235,248,.97) 100%);backdrop-filter:blur(20px);border:1px solid rgba(255,215,0,.5);border-radius:22px;padding:clamp(24px,4vw,42px) clamp(20px,4vw,42px) clamp(20px,3vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 0 40px rgba(255,215,0,.04);transform:scale(.85) translateY(25px);transition:transform .5s cubic-bezier(.34,1.56,.64,1);scrollbar-width:none;}
+.mcard::-webkit-scrollbar{display:none;}
+.moverlay.open .mcard{transform:scale(1) translateY(0);}
+.mclose{position:absolute;top:14px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;color:#C2539B;transition:transform .3s;line-height:1;}
+.mclose:hover{transform:rotate(90deg) scale(1.2);}
+.mtitle{font-family:"Dancing Script",cursive;font-size:clamp(1.8rem,4vw,2.6rem);color:#C2539B;text-align:center;margin-bottom:6px;}
+.msub{font-family:"Cormorant Garamond",serif;font-style:italic;color:#A08060;font-size:.92rem;text-align:center;margin-bottom:18px;}
+.mdiv{display:flex;align-items:center;gap:10px;margin:18px 0;}
+.mdiv::before,.mdiv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(194,83,155,.4),transparent);}
+.mdiv-icon{color:#C2539B;font-size:1.1rem;}
+.mtext{font-family:"Cormorant Garamond",serif;font-size:clamp(.98rem,2vw,1.18rem);line-height:1.95;color:#4A3040;}
+.mtext em{font-style:italic;color:#C2539B;font-size:1.05em;}
+.msig{font-family:"Dancing Script",cursive;font-size:clamp(1.4rem,2.5vw,1.9rem);color:#C2539B;text-align:right;margin-top:18px;}
+
+/* Hidden msg */
+.hm-icon{text-align:center;font-size:2.8rem;margin-bottom:12px;}
+.hm-text{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:1.85;color:#4A3040;text-align:center;margin:18px 0;}
+.hm-num{font-family:"Dancing Script",cursive;font-size:.88rem;color:#A08060;text-align:center;}
+
+/* Finale modal */
+.fin-mcard{background:linear-gradient(135deg,rgba(26,10,46,.97) 0%,rgba(61,21,69,.97) 100%)!important;border:1px solid rgba(255,215,0,.6)!important;color:#FFF9F0!important;}
+.fin-title{font-family:"Dancing Script",cursive;font-size:clamp(2rem,5vw,3rem);background:linear-gradient(135deg,#FFD700,#FF8C00,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;margin-bottom:15px;animation:titleGlow 2s ease-in-out infinite alternate;}
+@keyframes titleGlow{from{filter:drop-shadow(0 0 8px rgba(255,215,0,.5));}to{filter:drop-shadow(0 0 22px rgba(255,165,0,.9));}}
+.fin-text{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.25rem);line-height:2;color:#FFF3B0;text-align:center;}
+
+/* Reasons */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:18px;max-height:55vh;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(194,83,155,.4) transparent;}
+.rgrid::-webkit-scrollbar{width:4px;}
+.rgrid::-webkit-scrollbar-thumb{background:rgba(194,83,155,.4);border-radius:2px;}
+.ri{background:linear-gradient(135deg,rgba(255,181,200,.15),rgba(232,213,245,.15));border:1px solid rgba(194,83,155,.2);border-radius:11px;padding:11px 13px;transition:all .3s;}
+.ri:hover{background:linear-gradient(135deg,rgba(255,181,200,.3),rgba(232,213,245,.3));transform:translateY(-2px);}
+.rn{font-family:"Dancing Script",cursive;font-size:.78rem;color:#A08060;display:block;}
+.rt{font-family:"Cormorant Garamond",serif;font-size:.93rem;color:#4A3040;line-height:1.5;}
+
+/* World beautiful */
+.wb-sec{margin-bottom:22px;}
+.wb-title{font-family:"Dancing Script",cursive;font-size:1.6rem;color:#C2539B;margin-bottom:8px;}
+.wb-text{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.05rem;color:#4A3040;line-height:1.85;}
+
+/* Smile mission */
+.sm-icon{font-size:3.5rem;text-align:center;animation:smileBounce 2s ease-in-out infinite;display:block;}
+@keyframes smileBounce{0%,100%{transform:rotate(-5deg) scale(1);}50%{transform:rotate(5deg) scale(1.1);}}
+.sm-title{font-family:"Dancing Script",cursive;font-size:1.7rem;color:#C2539B;text-align:center;margin:14px 0 10px;}
+.sm-body{font-family:"Cormorant Garamond",serif;font-size:1.08rem;color:#4A3040;line-height:1.85;text-align:center;}
+
+/* Grass blades */
+.gb{position:absolute;bottom:0;width:3px;transform-origin:bottom center;animation:gbWave ease-in-out infinite;border-radius:3px 3px 0 0;}
+@keyframes gbWave{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
+
+/* Firefly */
+@keyframes ffloat{0%,100%{transform:translate(0,0);}25%{transform:translate(20px,-15px);}50%{transform:translate(-10px,-25px);}75%{transform:translate(15px,-10px);}}
+
+/* Finale butterfly fly across */
+@keyframes finfly{0%{left:-80px;}100%{left:calc(100vw + 80px);}}
+
+/* Responsive */
+@media(max-width:600px){
+  #btns{gap:6px;}
+  .sbtn{padding:7px 12px;font-size:12px;}
+  #prog-wrap{max-width:90vw;}
+  #prog-txt{font-size:11px;}
+  .mcard{padding:22px 16px 18px;}
+}
+</style>
+</head>
+<body>
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+
+<!-- Loading -->
+<div id="loading">
+  <div class="load-petals">
+    <span class="load-petal" style="--i:0">🌸</span>
+    <span class="load-petal" style="--i:1">🌺</span>
+    <span class="load-petal" style="--i:2">🌼</span>
+    <span class="load-petal" style="--i:3">🌸</span>
+    <span class="load-petal" style="--i:4">💐</span>
+  </div>
+  <div class="load-title">Good Morning, My Love</div>
+  <div class="load-sub">A magical garden is blooming just for you…</div>
+  <div class="load-bar"><div class="load-fill"></div></div>
+</div>
+
+<!-- Garden Title -->
+<div id="gtitle">
+  <h1>🌸 Good Morning, My Love 🌸</h1>
+  <p>A garden of love blooms for you this morning</p>
+</div>
+<div id="hint-bar">✨ Click flowers for love quotes &nbsp;·&nbsp; Find all 25 hidden envelopes &nbsp;·&nbsp; Explore the garden ✨</div>
+
+<!-- Music -->
+<button id="music-btn" title="Toggle music">🎵</button>
+
+<!-- Progress -->
+<div id="prog-wrap">
+  <span id="prog-txt">💌 0 / 25 love letters found</span>
+  <div id="prog-flowers"></div>
+</div>
+
+<!-- Garden -->
+<div id="garden">
+  <div id="sky"></div>
+  <div id="sun-halo"></div>
+  <div id="sun"></div>
+  <div id="sun-rays"></div>
+
+  <!-- Stars -->
+  <div id="stars-wrap"></div>
+
+  <!-- Clouds -->
+  <div class="cloud" style="top:10%;animation-duration:65s;animation-delay:-15s">
+    <div class="cloud-body" style="width:140px;height:38px">
+      <div class="cloud-bump" style="width:70px;height:55px;top:-28px;left:20px"></div>
+      <div class="cloud-bump" style="width:55px;height:42px;top:-18px;left:65px"></div>
+    </div>
+  </div>
+  <div class="cloud" style="top:17%;animation-duration:90s;animation-delay:-45s;opacity:.6">
+    <div class="cloud-body" style="width:110px;height:30px">
+      <div class="cloud-bump" style="width:55px;height:42px;top:-22px;left:18px"></div>
+    </div>
+  </div>
+  <div class="cloud" style="top:7%;animation-duration:110s;animation-delay:-70s;opacity:.4">
+    <div class="cloud-body" style="width:90px;height:26px">
+      <div class="cloud-bump" style="width:45px;height:34px;top:-17px;left:15px"></div>
+    </div>
+  </div>
+
+  <!-- Background hills -->
+  <div class="bg-hill" style="width:55%;height:55px;left:-4%;bottom:44%"></div>
+  <div class="bg-hill" style="width:48%;height:48px;right:-4%;bottom:44%"></div>
+
+  <!-- Ground -->
+  <div id="ground">
+    <div id="ground-base"></div>
+    <div id="ground-curve"></div>
+  </div>
+
+  <!-- Cherry Tree Left -->
+  <div class="ctree left">
+    <svg width="190" height="290" viewBox="0 0 190 290" xmlns="http://www.w3.org/2000/svg">
+      <path d="M95,290 C93,248 90,205 93,162 C95,140 97,118 95,96" stroke="#6B3A1F" stroke-width="17" fill="none" stroke-linecap="round"/>
+      <path d="M94,155 C74,132 48,112 18,88" stroke="#7A4520" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M94,155 C114,128 140,112 166,92" stroke="#7A4520" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M94,118 C89,98 83,75 78,52" stroke="#7A4520" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M94,118 C101,98 110,75 118,52" stroke="#7A4520" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M18,88 C8,72 4,55 7,40" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M18,88 C30,72 42,62 46,46" stroke="#8B5030" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M166,92 C176,75 178,58 174,43" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M166,92 C155,75 150,62 153,47" stroke="#8B5030" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="7" cy="40" r="25" fill="rgba(255,182,193,.78)"/>
+      <circle cx="46" cy="46" r="20" fill="rgba(255,192,203,.75)"/>
+      <circle cx="174" cy="43" r="25" fill="rgba(255,182,193,.78)"/>
+      <circle cx="153" cy="47" r="20" fill="rgba(255,192,203,.75)"/>
+      <circle cx="78" cy="52" r="28" fill="rgba(255,182,193,.82)"/>
+      <circle cx="118" cy="52" r="24" fill="rgba(255,192,203,.82)"/>
+      <circle cx="18" cy="70" r="20" fill="rgba(255,210,222,.65)"/>
+      <circle cx="166" cy="74" r="20" fill="rgba(255,210,222,.65)"/>
+      <circle cx="95" cy="93" r="22" fill="rgba(255,182,193,.65)"/>
+      <circle cx="34" cy="48" r="9" fill="rgba(255,150,180,.85)"/>
+      <circle cx="158" cy="55" r="9" fill="rgba(255,150,180,.85)"/>
+      <circle cx="96" cy="58" r="11" fill="rgba(255,160,185,.85)"/>
+    </svg>
+  </div>
+
+  <!-- Cherry Tree Right -->
+  <div class="ctree right">
+    <svg width="190" height="290" viewBox="0 0 190 290" xmlns="http://www.w3.org/2000/svg">
+      <path d="M95,290 C97,248 100,205 97,162 C95,140 93,118 95,96" stroke="#6B3A1F" stroke-width="17" fill="none" stroke-linecap="round"/>
+      <path d="M96,155 C116,132 142,112 172,88" stroke="#7A4520" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M96,155 C76,128 50,112 24,92" stroke="#7A4520" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M96,118 C103,98 112,75 120,52" stroke="#7A4520" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M96,118 C89,98 80,75 72,52" stroke="#7A4520" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M172,88 C182,72 184,55 180,40" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M172,88 C160,72 152,62 155,46" stroke="#8B5030" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M24,92 C14,75 12,58 16,43" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M24,92 C35,75 44,62 40,47" stroke="#8B5030" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="180" cy="40" r="25" fill="rgba(255,182,193,.78)"/>
+      <circle cx="155" cy="46" r="20" fill="rgba(255,192,203,.75)"/>
+      <circle cx="16" cy="43" r="25" fill="rgba(255,182,193,.78)"/>
+      <circle cx="40" cy="47" r="20" fill="rgba(255,192,203,.75)"/>
+      <circle cx="120" cy="52" r="28" fill="rgba(255,182,193,.82)"/>
+      <circle cx="72" cy="52" r="24" fill="rgba(255,192,203,.82)"/>
+      <circle cx="172" cy="70" r="20" fill="rgba(255,210,222,.65)"/>
+      <circle cx="24" cy="74" r="20" fill="rgba(255,210,222,.65)"/>
+      <circle cx="95" cy="93" r="22" fill="rgba(255,182,193,.65)"/>
+    </svg>
+  </div>
+
+  <!-- Enchanted Center Tree -->
+  <div id="etree-wrap">
+    <svg id="etree" width="340" height="440" viewBox="0 0 340 440" xmlns="http://www.w3.org/2000/svg">
+      <path d="M170,440 C164,395 158,350 163,305 C167,275 172,245 170,210 C168,178 164,150 170,122" stroke="#5C3317" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <path d="M170,440 C148,428 125,432 108,440" stroke="#5C3317" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M170,440 C192,428 215,432 232,440" stroke="#5C3317" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M167,292 C138,265 100,242 58,218" stroke="#7A4520" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M173,292 C202,265 240,242 282,218" stroke="#7A4520" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M168,228 C156,200 144,168 134,132" stroke="#7A4520" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M172,228 C184,200 196,168 206,132" stroke="#7A4520" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M58,218 C36,200 14,188 5,172" stroke="#8B5030" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M58,218 C64,196 76,178 80,158" stroke="#8B5030" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M105,246 C88,220 77,194 72,166" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M282,218 C304,200 326,188 335,172" stroke="#8B5030" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M282,218 C276,196 264,178 260,158" stroke="#8B5030" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M235,246 C252,220 263,194 268,166" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M134,132 C120,110 108,88 103,65" stroke="#8B5030" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M134,132 C144,108 152,86 158,64" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M206,132 C220,110 232,88 237,65" stroke="#8B5030" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M206,132 C196,108 188,86 182,64" stroke="#8B5030" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Normal leaves -->
+      <g id="tree-leaves">
+        <ellipse cx="103" cy="65" rx="28" ry="20" fill="rgba(120,190,118,.78)" transform="rotate(-20 103 65)"/>
+        <ellipse cx="237" cy="65" rx="28" ry="20" fill="rgba(120,190,118,.78)" transform="rotate(20 237 65)"/>
+        <ellipse cx="170" cy="50" rx="34" ry="22" fill="rgba(130,200,128,.82)"/>
+        <ellipse cx="5" cy="172" rx="26" ry="18" fill="rgba(110,180,110,.65)" transform="rotate(-15 5 172)"/>
+        <ellipse cx="335" cy="172" rx="26" ry="18" fill="rgba(110,180,110,.65)" transform="rotate(15 335 172)"/>
+        <ellipse cx="80" cy="158" rx="24" ry="16" fill="rgba(115,185,115,.68)"/>
+        <ellipse cx="260" cy="158" rx="24" ry="16" fill="rgba(115,185,115,.68)"/>
+        <ellipse cx="72" cy="166" rx="20" ry="14" fill="rgba(105,175,105,.62)"/>
+        <ellipse cx="268" cy="166" rx="20" ry="14" fill="rgba(105,175,105,.62)"/>
+      </g>
+      <!-- Finale flowers (hidden) -->
+      <g id="tree-bloom" style="opacity:0;transition:opacity 3s ease">
+        <circle cx="103" cy="65" r="32" fill="rgba(255,182,193,.88)"/>
+        <circle cx="237" cy="65" r="32" fill="rgba(255,192,203,.88)"/>
+        <circle cx="170" cy="48" r="38" fill="rgba(255,215,0,.75)"/>
+        <circle cx="5" cy="172" r="28" fill="rgba(255,182,193,.8)"/>
+        <circle cx="335" cy="172" r="28" fill="rgba(255,192,203,.8)"/>
+        <circle cx="80" cy="158" r="26" fill="rgba(255,225,235,.85)"/>
+        <circle cx="260" cy="158" r="26" fill="rgba(255,225,235,.85)"/>
+        <circle cx="58" cy="218" r="34" fill="rgba(255,182,193,.82)"/>
+        <circle cx="282" cy="218" r="34" fill="rgba(255,192,203,.82)"/>
+        <circle cx="72" cy="166" r="20" fill="rgba(255,215,0,.65)"/>
+        <circle cx="268" cy="166" r="20" fill="rgba(255,215,0,.65)"/>
+        <circle cx="158" cy="64" r="22" fill="rgba(255,182,193,.78)"/>
+        <circle cx="182" cy="64" r="22" fill="rgba(255,192,203,.78)"/>
+        <circle cx="170" cy="48" r="55" fill="rgba(255,215,0,.12)"/>
+        <circle cx="103" cy="65" r="44" fill="rgba(255,182,193,.12)"/>
+        <circle cx="237" cy="65" r="44" fill="rgba(255,192,203,.12)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Flower field -->
+  <div id="flower-field"></div>
+</div>
+
+<!-- Canvas -->
+<canvas id="pcanvas"></canvas>
+
+<!-- Mouse butterfly -->
+<div id="cursor-bfly">
+  <svg width="44" height="38" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <g class="bsvg">
+      <ellipse class="wl" cx="38" cy="38" rx="34" ry="25" fill="#FFB5C8" opacity=".85" transform-origin="60 52"/>
+      <ellipse class="wl" cx="40" cy="65" rx="23" ry="15" fill="#FFACCC" opacity=".75" transform-origin="60 52"/>
+      <ellipse class="wr" cx="82" cy="38" rx="34" ry="25" fill="#FFB5C8" opacity=".85" transform-origin="60 52"/>
+      <ellipse class="wr" cx="80" cy="65" rx="23" ry="15" fill="#FFACCC" opacity=".75" transform-origin="60 52"/>
+      <ellipse cx="60" cy="52" rx="5" ry="20" fill="#B8860B"/>
+      <circle cx="60" cy="30" r="5" fill="#B8860B"/>
+      <path d="M57 25 Q47 12 42 7" stroke="#B8860B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M63 25 Q73 12 78 7" stroke="#B8860B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="42" cy="7" r="2.5" fill="#B8860B"/>
+      <circle cx="78" cy="7" r="2.5" fill="#B8860B"/>
+      <circle cx="28" cy="33" r="8" fill="rgba(255,215,0,.35)"/>
+      <circle cx="92" cy="33" r="8" fill="rgba(255,215,0,.35)"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Main butterfly -->
+<div id="mbfly">
+  <svg width="100" height="88" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wgl" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFD1DC"/>
+        <stop offset="50%" stop-color="#FFB5C8"/>
+        <stop offset="100%" stop-color="#FF8FAB"/>
+      </linearGradient>
+      <linearGradient id="wgr" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFD1DC"/>
+        <stop offset="50%" stop-color="#FFB5C8"/>
+        <stop offset="100%" stop-color="#FF8FAB"/>
+      </linearGradient>
+      <filter id="wglow"><feGaussianBlur stdDeviation="2.5" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g class="bsvg" filter="url(#wglow)">
+      <ellipse class="wl" cx="38" cy="38" rx="34" ry="25" fill="url(#wgl)" opacity=".9" transform-origin="60 52"/>
+      <ellipse class="wl" cx="40" cy="65" rx="23" ry="15" fill="#FFACCC" opacity=".82" transform-origin="60 52"/>
+      <ellipse class="wr" cx="82" cy="38" rx="34" ry="25" fill="url(#wgr)" opacity=".9" transform-origin="60 52"/>
+      <ellipse class="wr" cx="80" cy="65" rx="23" ry="15" fill="#FFACCC" opacity=".82" transform-origin="60 52"/>
+      <ellipse cx="60" cy="52" rx="5" ry="20" fill="#C8860A"/>
+      <circle cx="60" cy="30" r="6" fill="#C8860A"/>
+      <path d="M57 25 Q47 12 42 7" stroke="#C8860A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M63 25 Q73 12 78 7" stroke="#C8860A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="42" cy="7" r="3" fill="#C8860A"/>
+      <circle cx="78" cy="7" r="3" fill="#C8860A"/>
+      <circle cx="27" cy="33" r="9" fill="rgba(255,215,0,.42)"/>
+      <circle cx="27" cy="33" r="5" fill="rgba(255,165,0,.28)"/>
+      <circle cx="93" cy="33" r="9" fill="rgba(255,215,0,.42)"/>
+      <circle cx="93" cy="33" r="5" fill="rgba(255,165,0,.28)"/>
+      <circle cx="34" cy="63" r="6" fill="rgba(255,215,0,.3)"/>
+      <circle cx="86" cy="63" r="6" fill="rgba(255,215,0,.3)"/>
+    </g>
+  </svg>
+  <svg width="2" height="32" viewBox="0 0 2 32" style="display:block;margin:0 auto">
+    <line x1="1" y1="0" x2="1" y2="32" stroke="#C8A050" stroke-width="1.5" stroke-dasharray="4,3"/>
+  </svg>
+</div>
+
+<!-- Main envelope -->
+<div id="menv-wrap">
+  <div class="menv-hint">✨ Click to open your morning letter ✨</div>
+  <svg width="95" height="74" viewBox="0 0 95 74" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="eg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9C4"/>
+        <stop offset="45%" stop-color="#FFD700"/>
+        <stop offset="100%" stop-color="#C8860A"/>
+      </linearGradient>
+      <filter id="eglow"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect x="2" y="22" width="91" height="50" rx="5" fill="url(#eg)" filter="url(#eglow)"/>
+    <polygon points="2,22 47.5,50 93,22" fill="#E8C200" opacity=".88"/>
+    <line x1="2" y1="72" x2="47.5" y2="50" stroke="#C8A050" stroke-width="1.5"/>
+    <line x1="93" y1="72" x2="47.5" y2="50" stroke="#C8A050" stroke-width="1.5"/>
+    <text x="47.5" y="64" text-anchor="middle" font-size="16" fill="#C8860A">♥</text>
+    <text x="16" y="43" font-size="11" fill="rgba(255,255,255,.65)">✦</text>
+    <text x="74" y="45" font-size="9" fill="rgba(255,255,255,.5)">✦</text>
+    <text x="47.5" y="38" text-anchor="middle" font-size="9" fill="rgba(200,134,10,.6)">✿ ✿ ✿</text>
+  </svg>
+</div>
+
+<!-- Bottom section buttons -->
+<div id="btns">
+  <button class="sbtn" onclick="openM('rmod');genReasons()">💝 100 Reasons I Love You</button>
+  <button class="sbtn" onclick="openM('wbmod')">🌍 You Make My World Beautiful</button>
+  <button class="sbtn" onclick="openM('smmod');loadMission()">😊 Today's Smile Mission</button>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Main letter -->
+<div id="lmod" class="moverlay">
+  <div class="mcard">
+    <button class="mclose" onclick="closeM('lmod')">✕</button>
+    <div style="text-align:center;font-size:1.9rem;margin-bottom:10px">🌸 ✉️ 🌸</div>
+    <div class="mtitle">Good Morning, My Love</div>
+    <div class="msub">This morning · This moment · Written only for you</div>
+    <div class="mdiv"><span class="mdiv-icon">💛</span></div>
+    <div class="mtext">
+      <em>My dearest love,</em><br><br>
+      There is something truly magical about mornings. The world is still quiet, the sky is still painting itself in shades of gold and rose, and in that sacred stillness — my very first thought is always, <em>always</em> you.<br><br>
+      I thought about the way you smile — as if the whole world has never quite deserved such breathtaking beauty. I thought about the warmth you carry everywhere, not just in your smile, but in everything that you are. The simple fact that you exist makes this world a softer, more beautiful, more meaningful place.<br><br>
+      So this morning, I have sent you butterflies. I have scattered roses and lilies across this garden, hidden love letters in every petal and every golden ray of the sunrise — all because you deserve to know, without any shadow of doubt, that you are <em>deeply, tenderly, endlessly, beautifully loved.</em><br><br>
+      Today, when the world feels ordinary — remember: you are extraordinary. When life feels heavy — remember: somewhere in this world, a heart beats with pure joy simply because <em>you</em> exist.<br><br>
+      May your morning be as beautiful as you are. May your coffee be perfect, your heart be light, and may every single hour of today be touched with the gentle happiness you deserve — because you deserve nothing less than all the beauty this world holds.<br><br>
+      <em>Good morning, my love. You are the most wonderful thing in my world.</em>
+    </div>
+    <div class="mdiv"><span class="mdiv-icon">🌹</span></div>
+    <div class="msig">Forever yours, with all my heart 💛</div>
+  </div>
+</div>
+
+<!-- Hidden envelope message -->
+<div id="hmmod" class="moverlay">
+  <div class="mcard">
+    <button class="mclose" onclick="closeM('hmmod')">✕</button>
+    <div class="hm-icon" id="hm-icon">🌸</div>
+    <div class="mtitle">A Little Love Note For You</div>
+    <div class="mdiv"><span class="mdiv-icon">💕</span></div>
+    <div class="hm-text" id="hm-text">…</div>
+    <div class="mdiv"><span class="mdiv-icon">✨</span></div>
+    <div class="hm-num" id="hm-num">Letter 1 of 25</div>
+  </div>
+</div>
+
+<!-- 100 Reasons -->
+<div id="rmod" class="moverlay">
+  <div class="mcard">
+    <button class="mclose" onclick="closeM('rmod')">✕</button>
+    <div style="text-align:center;font-size:1.9rem;margin-bottom:8px">💝</div>
+    <div class="mtitle">100 Reasons Why I Love You</div>
+    <div class="msub">Each one true. Each one forever.</div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</div>
+
+<!-- World Beautiful -->
+<div id="wbmod" class="moverlay">
+  <div class="mcard">
+    <button class="mclose" onclick="closeM('wbmod')">✕</button>
+    <div style="text-align:center;font-size:1.9rem;margin-bottom:12px">🌍 ✨ 💕</div>
+    <div class="mtitle">You Make My World Beautiful</div>
+    <div class="mdiv"><span class="mdiv-icon">🌸</span></div>
+    <div class="wb-sec"><div class="wb-title">Like the Dawn Itself</div>
+    <div class="wb-text">The way you step into a room is like sunrise stepping into the world — everything brightens, everything lifts, and the ordinary becomes inexplicably, breathtakingly beautiful. You carry light with you without even knowing it.</div></div>
+    <div class="wb-sec"><div class="wb-title">In Every Little Thing</div>
+    <div class="wb-text">A garden is beautiful because of each individual flower. You make my world beautiful in exactly that way — in each small gesture, each quiet moment of kindness, each time your eyes light up with joy. The details of you are what paint my world in living color.</div></div>
+    <div class="wb-sec"><div class="wb-title">A Different Kind of Beauty</div>
+    <div class="wb-text">Flowers bloom and fade. Sunsets last only moments. But the beauty you carry — in your heart, your spirit, and how deeply you love — that is the kind that grows more magnificent with every passing day. You are not just beautiful to look at. You are beautiful to know.</div></div>
+    <div class="wb-sec"><div class="wb-title">Thank You</div>
+    <div class="wb-text">Thank you for being in this world. Thank you for being you. Thank you for making every ordinary day feel like a quiet miracle. You have no idea how much beauty you bring simply by existing — but this garden knows, and so do I.</div></div>
+    <div class="mdiv"><span class="mdiv-icon">💛</span></div>
+    <div class="msig" style="text-align:center">You make everything more beautiful 🌸</div>
+  </div>
+</div>
+
+<!-- Smile Mission -->
+<div id="smmod" class="moverlay">
+  <div class="mcard" style="text-align:center">
+    <button class="mclose" onclick="closeM('smmod')">✕</button>
+    <span class="sm-icon">😊</span>
+    <div class="mtitle">Today's Smile Mission</div>
+    <div class="mdiv"><span class="mdiv-icon">🌞</span></div>
+    <div class="sm-title" id="sm-title">Your Mission for Today:</div>
+    <div class="sm-body" id="sm-body">Loading your mission…</div>
+    <div class="mdiv"><span class="mdiv-icon">✨</span></div>
+    <div class="sm-body" style="font-style:italic;color:#C2539B">You are absolutely capable of making today wonderful. Go get it, beautiful! 💪🌸</div>
+  </div>
+</div>
+
+<!-- Finale -->
+<div id="finmod" class="moverlay">
+  <div class="mcard fin-mcard">
+    <button class="mclose" onclick="closeM('finmod')" style="color:#FFD700">✕</button>
+    <div style="text-align:center;font-size:3rem;margin-bottom:8px;animation:glow 2s infinite">🌟</div>
+    <div class="fin-title">All Love Letters Found!</div>
+    <div style="text-align:center;font-size:1.8rem;margin:12px 0;animation:glow 2s infinite">🌸 🦋 🌺 ✨ 💛 ✨ 🌺 🦋 🌸</div>
+    <div style="font-style:italic;font-size:.88rem;color:#C9A8E8;text-align:center;margin-bottom:16px;font-family:'Dancing Script',cursive">The Enchanted Tree has fully blossomed, just for you…</div>
+    <div class="fin-text">
+      <em>Good Morning, My Love.</em><br><br>
+      No matter where life takes us today, remember that somewhere in this world there is a heart that beats a little happier because of you.<br><br>
+      May your day be filled with smiles, sunshine, peace, and every beautiful thing your soul deserves.<br><br>
+      You walked through this entire garden. You found every hidden letter. You are remarkable in everything you do — including this.<br><br>
+      <em>This world is better, more beautiful, and more full of love because you are in it.</em><br><br>
+      <strong style="color:#FFD700;font-size:1.1em">I love you. Good morning. Have the most beautiful day. 🌸</strong>
+    </div>
+    <div class="mdiv"><span class="mdiv-icon" style="color:#FFD700">💛</span></div>
+    <div style="font-family:'Dancing Script',cursive;font-size:1.5rem;color:#FFD97D;text-align:center">Forever & always, with every sunrise 🌅</div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  GOOD MORNING, MY LOVE — Magical Garden JS
+// ============================================================
+const S = {
+  found:0, total:25, music:false, audioCtx:null, musicGain:null,
+  bflyX:-130, bflyY:0, bflyT:0, bflyDone:false, bflyPhase:'fly',
+  mx:window.innerWidth/2, my:window.innerHeight/2,
+  fx:window.innerWidth/2, fy:window.innerHeight/2,
+  finDone:false, reasonsDone:false
+};
+
+const $=id=>document.getElementById(id);
+const $$=s=>document.querySelectorAll(s);
+
+// ── INIT ──────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  S.bflyY = window.innerHeight * 0.22;
+  buildStars();
+  buildSunRays();
+  buildFlowers();
+  buildEnvelopes();
+  buildProgressFlowers();
+  initCanvas();
+  startPetals();
+  initCursorBfly();
+  setTimeout(()=>{
+    const L=$('loading');
+    L.classList.add('fade-out');
+    setTimeout(()=>{ L.style.display='none'; startBfly(); },1600);
+  },3200);
+});
+
+// ── STARS ──────────────────────────────────────────────────
+function buildStars(){
+  const w=$('stars-wrap');
+  w.style='position:absolute;inset:0;pointer-events:none;';
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    const sz=Math.random()*3+1;
+    s.className='star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;width:${sz}px;height:${sz}px;opacity:${Math.random()*.9+.1};animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*3}s;`;
+    w.appendChild(s);
+  }
+}
+
+// ── SUN RAYS ──────────────────────────────────────────────
+function buildSunRays(){
+  const c=$('sun-rays');
+  for(let i=0;i<18;i++){
+    const r=document.createElement('div');
+    r.className='sun-ray';
+    r.style.cssText=`transform:rotate(${i/18*360}deg);width:${38+Math.random()*14}%;opacity:${.3+Math.random()*.5};`;
+    c.appendChild(r);
+  }
+}
+
+// ── FLOWERS ────────────────────────────────────────────────
+const FQ=[
+  "Every morning you open your eyes, the world becomes a more beautiful place.",
+  "Your smile is the most radiant flower in any garden.",
+  "You are the poem the flowers whisper to the morning breeze.",
+  "Like a rose, you are beautiful in every petal of your soul.",
+  "You carry sunshine wherever you go, even on cloudy days.",
+  "The garden blooms brighter knowing you walked through it.",
+  "Your laughter is the sweetest music the morning has ever heard.",
+  "You are the reason the flowers lean toward the light.",
+  "Every butterfly has a secret — they are all dancing for you.",
+  "The most beautiful view always includes you.",
+  "Your heart is the most beautiful garden of all.",
+  "You make every ordinary moment bloom into something extraordinary.",
+  "Like cherry blossoms, your beauty is breathtaking in every season.",
+  "The morning dew gathers on flowers, just as happiness gathers around you.",
+  "You are not just someone who appreciates beauty — you are beauty itself.",
+  "Even the lilies bow their heads in admiration of you.",
+  "Your kindness is a garden that never stops blooming.",
+  "The sunrise paints the sky golden just to match your warmth.",
+  "In the garden of life, you are the rarest, most magnificent bloom.",
+  "Every petal that falls carries a wish for your happiness."
+];
+
+const FTYPES=[
+  {c1:'#FF4D79',c2:'#FFD700',n:5},
+  {c1:'#FFB347',c2:'#FF6B35',n:6},
+  {c1:'#FFB5C8',c2:'#FF8FAB',n:8},
+  {c1:'#FFFFFF',c2:'#FFD700',n:8},
+  {c1:'#C9A8E8',c2:'#9B59B6',n:6},
+  {c1:'#FFD700',c2:'#FF8C00',n:8},
+  {c1:'#FF6B9D',c2:'#FFB5C8',n:5},
+  {c1:'#7B68EE',c2:'#E8D5F5',n:6},
+];
+
+const FPOS=[
+  {x:4,y:82},{x:11,y:91},{x:7,y:71},
+  {x:19,y:86},{x:17,y:95},
+  {x:27,y:89},{x:34,y:76},
+  {x:41,y:93},{x:46,y:81},
+  {x:54,y:91},{x:58,y:78},
+  {x:64,y:89},{x:69,y:73},
+  {x:77,y:91},{x:81,y:81},
+  {x:87,y:86},{x:92,y:93},
+  {x:37,y:95},{x:61,y:94},
+  {x:50,y:97}
+];
+
+function mkFlowerSVG(ft,sz){
+  let petals='';
+  const cx=sz/2, cy=sz/2;
+  for(let i=0;i<ft.n;i++){
+    const a=(i/ft.n)*360;
+    const px=cx+Math.cos(a*Math.PI/180)*(sz*.3);
+    const py=cy+Math.sin(a*Math.PI/180)*(sz*.3);
+    petals+=`<ellipse cx="${px}" cy="${py}" rx="${sz*.22}" ry="${sz*.12}" fill="${ft.c1}" opacity=".9" transform="rotate(${a} ${px} ${py})"/>`;
+  }
+  return `<svg width="${sz}" height="${sz+22}" viewBox="0 0 ${sz} ${sz+22}" xmlns="http://www.w3.org/2000/svg">
+    <line x1="${cx}" y1="${sz*.6}" x2="${cx}" y2="${sz+20}" stroke="#4a9050" stroke-width="2.5" stroke-linecap="round"/>
+    ${petals}
+    <circle cx="${cx}" cy="${cy}" r="${sz*.15}" fill="${ft.c2}"/>
+  </svg>`;
+}
+
+function buildFlowers(){
+  const field=$('flower-field');
+  FPOS.forEach((p,i)=>{
+    const ft=FTYPES[i%FTYPES.length];
+    const sz=22+Math.random()*18;
+    const fw=document.createElement('div');
+    fw.className='fw fw-sway';
+    fw.style.cssText=`left:${p.x}%;bottom:${100-p.y}%;animation-delay:${Math.random()*2}s;animation-duration:${2+Math.random()*2}s;`;
+    fw.innerHTML=mkFlowerSVG(ft,sz);
+    const tip=document.createElement('div');
+    tip.className='ftip';
+    tip.textContent=FQ[i%FQ.length];
+    fw.appendChild(tip);
+    fw.addEventListener('click',e=>{
+      e.stopPropagation();
+      burst(e.clientX,e.clientY,6,'heart');
+      burst(e.clientX,e.clientY,6,'sparkle');
+    });
+    field.appendChild(fw);
+  });
+  // Grass
+  const gc=document.createElement('div');
+  gc.style='position:absolute;bottom:0;left:0;width:100%;height:52px;overflow:hidden;pointer-events:none;';
+  for(let i=0;i<90;i++){
+    const g=document.createElement('div');
+    g.className='gb';
+    g.style.cssText=`left:${Math.random()*100}%;height:${14+Math.random()*20}px;background:hsl(${118+Math.random()*22}deg,${58+Math.random()*22}%,${33+Math.random()*16}%);animation-delay:${Math.random()*2}s;animation-duration:${1.4+Math.random()*1.6}s;`;
+    gc.appendChild(g);
+  }
+  field.appendChild(gc);
+}
+
+// ── HIDDEN ENVELOPES ───────────────────────────────────────
+const MSGS=[
+  {ic:'🌸',tx:"You are the first beautiful thought that visits my mind every single morning. Before the sun rises, before the day begins — there is you.",px:7,py:55},
+  {ic:'🌺',tx:"Every sunrise feels brighter, more golden, more alive — simply because you exist in this world.",px:15,py:40},
+  {ic:'🦋',tx:"If flowers could speak, they would spend all day telling endless stories about your beauty.",px:25,py:30},
+  {ic:'💌',tx:"You are my favorite chapter in life's most beautiful story. I keep rereading you, over and over.",px:38,py:20},
+  {ic:'✨',tx:"The world becomes softer, gentler, and more full of wonder whenever I think about you.",px:55,py:17},
+  {ic:'🌹',tx:"Your smile is the most magnificent thing this entire world has ever had the privilege of creating.",px:70,py:24},
+  {ic:'💛',tx:"In a garden full of flowers, you are the one bloom that makes every other flower more beautiful simply by being near.",px:82,py:34},
+  {ic:'⭐',tx:"Every star in the night sky is a word I searched for but could never find — because you are beyond all language.",px:90,py:52},
+  {ic:'🎀',tx:"You make every ordinary Tuesday feel like a quiet miracle. You make every moment feel worth holding onto forever.",px:93,py:70},
+  {ic:'🌙',tx:"My heart finds its deepest peace in the simple thought of you. You are my calm in every storm.",px:85,py:82},
+  {ic:'🌻',tx:"You are everything beautiful that poetry has ever tried — and beautifully failed — to fully describe.",px:72,py:90},
+  {ic:'🎵',tx:"Your laughter is my absolute favorite sound in the entire universe. I would travel the whole world just to hear it.",px:58,py:93},
+  {ic:'🌈',tx:"I fall a little more in love with you with every single sunrise. Every morning begins a new chapter of loving you.",px:42,py:92},
+  {ic:'🍀',tx:"You are the reason mornings feel like magic and evenings feel like poetry. You are my favorite time of every day.",px:28,py:87},
+  {ic:'🌷',tx:"Your kindness makes this world a more beautiful, more gentle, and more hopeful place to be.",px:12,py:80},
+  {ic:'🦚',tx:"Every single flower in this garden secretly whispers your name to the morning breeze.",px:5,py:65},
+  {ic:'🌟',tx:"You are the warmth and the gold that lives behind every sunrise. You are the light before the light.",px:3,py:48},
+  {ic:'💎',tx:"Your presence in my life is the most precious, most beautiful, most unexpected gift I have ever received.",px:9,py:35},
+  {ic:'🦋',tx:"The butterflies in this garden perform their most magnificent dance of all — just for you, always for you.",px:31,py:24},
+  {ic:'💕',tx:"You are the most beautiful dream I have ever had. And the most wonderful part? You are completely real.",px:50,py:14},
+  {ic:'🌠',tx:"Your eyes hold more wonder, more depth, more beauty than every star in the night sky combined.",px:67,py:21},
+  {ic:'🎶',tx:"You are the melody that plays softly in my heart every morning — the song I never want to end.",px:80,py:39},
+  {ic:'🌺',tx:"Every petal that falls from these flowers is a silent love letter, written only and always for you.",px:88,py:60},
+  {ic:'✨',tx:"You are the magic that makes every single ordinary day feel like a gift worth unwrapping with gratitude.",px:78,py:78},
+  {ic:'💝',tx:"Your heart is more beautiful, more vast, and more full of love than any garden this world has ever grown.",px:45,py:86},
+];
+
+const ECOLS=['#FFD700','#FF6B9D','#C9A8E8','#FFB347','#7EC8E3','#FF8FAB','#98D8C8','#FFD1DC','#B5A8D5','#F4D03F','#FF7675','#A29BFE','#FD79A8','#6C5CE7','#FDCB6E','#E17055','#74B9FF','#FAB1A0','#55EFC4','#DFE6E9','#FEA47F','#B8E994','#F8C291','#C44569','#EAD6FF'];
+
+function mkEnvSVG(sz,col,idx){
+  const w=sz*1.45,h=sz;
+  const icons=['♥','✦','✿','♪','☆','◆','✤','❋'];
+  const ic=icons[idx%icons.length];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="eg${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${col}" stop-opacity=".92"/>
+      <stop offset="100%" stop-color="${col}" stop-opacity=".62"/>
+    </linearGradient></defs>
+    <rect x="1" y="${h*.26}" width="${w-2}" height="${h*.72}" rx="3.5" fill="url(#eg${idx})" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+    <polygon points="1,${h*.26} ${w/2},${h*.62} ${w-1},${h*.26}" fill="${col}" opacity=".78"/>
+    <line x1="1" y1="${h*.98}" x2="${w/2}" y2="${h*.62}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+    <line x1="${w-1}" y1="${h*.98}" x2="${w/2}" y2="${h*.62}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+    <text x="${w/2}" y="${h*.84}" text-anchor="middle" font-size="${h*.3}" fill="rgba(255,255,255,.92)">${ic}</text>
+  </svg>`;
+}
+
+function buildEnvelopes(){
+  const garden=$('garden');
+  MSGS.forEach((m,i)=>{
+    const el=document.createElement('div');
+    el.className='henv'+(i%3===0?' hint':'');
+    el.dataset.i=i;
+    const rot=(Math.random()-.5)*32;
+    const sz=26+Math.random()*18;
+    el.style.cssText=`left:${m.px}%;bottom:${100-m.py}%;--r:${rot}deg;animation-delay:${Math.random()*2}s;animation-duration:${2.4+Math.random()*2}s;`;
+    el.innerHTML=mkEnvSVG(sz,ECOLS[i%ECOLS.length],i);
+    el.addEventListener('click',e=>{ e.stopPropagation(); revealEnv(i,el); });
+    garden.appendChild(el);
+  });
+}
+
+function revealEnv(idx,el){
+  if(el.classList.contains('found')||S.found>=S.total) return;
+  el.classList.add('found');
+  S.found++;
+  const r=el.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  burst(cx,cy,10,'heart');
+  burst(cx,cy,8,'sparkle');
+  updateProgress();
+  const m=MSGS[idx];
+  $('hm-icon').textContent=m.ic;
+  $('hm-text').textContent=m.tx;
+  $('hm-num').textContent=`Love Letter ${S.found} of ${S.total} ✨`;
+  openM('hmmod');
+  if(S.found>=S.total) setTimeout(triggerFinale,1200);
+}
+
+// ── PROGRESS ───────────────────────────────────────────────
+function buildProgressFlowers(){
+  const c=$('prog-flowers');
+  const ems=['🌸','🌺','🌼','🌷','🌻'];
+  for(let i=0;i<10;i++){
+    const s=document.createElement('span');
+    s.className='pf'; s.id='pf'+i;
+    s.textContent=ems[i%ems.length];
+    c.appendChild(s);
+  }
+}
+function updateProgress(){
+  $('prog-txt').textContent=`💌 ${S.found} / ${S.total} love letters found`;
+  const lit=Math.round(S.found/S.total*10);
+  for(let i=0;i<lit;i++){ const p=$('pf'+i); if(p) p.classList.add('lit'); }
+}
+
+// ── BUTTERFLY SEQUENCE ────────────────────────────────────
+function startBfly(){
+  const b=$('mbfly');
+  b.style.cssText=`left:-130px;top:${window.innerHeight*.22}px;position:fixed;`;
+  S.bflyY=window.innerHeight*.22;
+  S.bflyPhase='fly';
+  animBfly();
+}
+
+function animBfly(){
+  if(S.bflyDone) return;
+  const b=$('mbfly');
+  S.bflyT+=0.018;
+  const tX=window.innerWidth*.47-50;
+  const tY=window.innerHeight*.52;
+
+  if(S.bflyPhase==='fly'){
+    S.bflyX+=1.6;
+    S.bflyY=window.innerHeight*.22+Math.sin(S.bflyT*2.2)*55;
+    b.style.left=S.bflyX+'px'; b.style.top=S.bflyY+'px';
+    if(S.bflyX>window.innerWidth*.44) S.bflyPhase='land';
+  } else {
+    S.bflyX+=(tX-S.bflyX)*.042;
+    S.bflyY+=(tY-S.bflyY)*.032;
+    S.bflyY+=Math.sin(S.bflyT*3.5)*2.5;
+    b.style.left=S.bflyX+'px'; b.style.top=S.bflyY+'px';
+    if(Math.abs(S.bflyX-tX)<6&&Math.abs(S.bflyY-tY)<8){
+      b.classList.add('settled');
+      const ev=$('menv-wrap');
+      ev.style.left=(S.bflyX+12)+'px';
+      ev.style.top=(S.bflyY+96)+'px';
+      ev.classList.add('show');
+      burst(S.bflyX+60,S.bflyY+115,6,'sparkle');
+      S.bflyDone=true; return;
+    }
+  }
+  requestAnimationFrame(animBfly);
+}
+
+$('menv-wrap').addEventListener('click',()=>{
+  if(!$('menv-wrap').dataset.opened){
+    $('menv-wrap').dataset.opened='1';
+    $('menv-wrap').style.display='none';
+    burst(S.bflyX+60,S.bflyY+110,18,'heart');
+    burst(S.bflyX+60,S.bflyY+110,10,'sparkle');
+    setTimeout(()=>openM('lmod'),350);
+  }
+});
+
+// ── CURSOR + MOUSE BUTTERFLY ──────────────────────────────
+function initCursorBfly(){
+  document.addEventListener('mousemove',e=>{
+    S.mx=e.clientX; S.my=e.clientY;
+    $('cursor').style.left=e.clientX+'px';
+    $('cursor').style.top=e.clientY+'px';
+  });
+  document.addEventListener('touchmove',e=>{
+    const t=e.touches[0];
+    S.mx=t.clientX; S.my=t.clientY;
+  },{passive:true});
+  animCursorBfly();
+}
+function animCursorBfly(){
+  S.fx+=(S.mx-S.fx)*.07;
+  S.fy+=(S.my-S.fy)*.07;
+  const cb=$('cursor-bfly');
+  cb.style.left=(S.fx-22)+'px';
+  cb.style.top=(S.fy-18)+'px';
+  requestAnimationFrame(animCursorBfly);
+}
+
+// ── CANVAS PARTICLES ──────────────────────────────────────
+const CV=$('pcanvas'), CX=CV.getContext('2d');
+let PARTS=[];
+function initCanvas(){ resizeCV(); window.addEventListener('resize',resizeCV); }
+function resizeCV(){ CV.width=window.innerWidth; CV.height=window.innerHeight; }
+
+const PCOLS=['#FFB5C8','#FF8FAB','#FFD1DC','#E8D5F5','#FFF0F5','#FFE4E1','#FFDAB9','#FFC0CB','#FFEFD5','#E6E6FA'];
+
+function startPetals(){
+  setInterval(()=>{ if(PARTS.filter(p=>p.t==='petal').length<28) spawnPetal(); },550);
+  loopParts();
+}
+function spawnPetal(){
+  PARTS.push({t:'petal',x:Math.random()*window.innerWidth,y:-15,vx:(Math.random()-.5)*1.4,vy:.5+Math.random()*1.1,rot:Math.random()*360,rs:(Math.random()-.5)*4,sz:5+Math.random()*10,col:PCOLS[0|Math.random()*PCOLS.length],life:1,dec:.0014});
+}
+function burst(x,y,n,type){
+  for(let i=0;i<n;i++){
+    const delay=i*75;
+    setTimeout(()=>{
+      if(type==='heart'){
+        PARTS.push({t:'heart',x:x+(Math.random()-.5)*55,y,vx:(Math.random()-.5)*3,vy:-(1.4+Math.random()*2),sz:8+Math.random()*16,col:['#FF4D79','#FF6B9D','#FFB5C8','#FF69B4'][0|Math.random()*4],rot:(Math.random()-.5)*40,rs:(Math.random()-.5)*2,life:1,dec:.007});
+      } else {
+        const a=(i/n)*Math.PI*2+(Math.random()-.5)*.5;
+        const sp=1.5+Math.random()*3;
+        PARTS.push({t:'spark',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,sz:2+Math.random()*5,col:['#FFD700','#FFF5C0','#FFE066','#FFB347'][0|Math.random()*4],rot:Math.random()*360,rs:(Math.random()-.5)*8,life:1,dec:.024});
+      }
+    },delay);
+  }
+}
+function spawnFirefly(x,y){
+  PARTS.push({t:'ff',x,y,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7,sz:2,gsz:14+Math.random()*10,gp:Math.random()*Math.PI*2,rot:0,rs:0,col:'#FFE566',life:1,dec:.0004});
+}
+
+function loopParts(){
+  CX.clearRect(0,0,CV.width,CV.height);
+  for(let i=PARTS.length-1;i>=0;i--){
+    const p=PARTS[i];
+    p.x+=p.vx; p.y+=p.vy; p.rot+=p.rs; p.life-=p.dec;
+    if(p.t==='petal') p.vx+=Math.sin(p.y*.009)*.04;
+    if(p.t==='ff'){ p.gp+=.055; p.vx+=(Math.random()-.5)*.08; p.vy+=(Math.random()-.5)*.08; p.vx=Math.max(-1,Math.min(1,p.vx)); p.vy=Math.max(-1,Math.min(1,p.vy)); }
+    if(p.life<=0||p.y>CV.height+40||p.x<-40||p.x>CV.width+40){ PARTS.splice(i,1); continue; }
+    drawPart(p);
+  }
+  requestAnimationFrame(loopParts);
+}
+
+function drawPart(p){
+  CX.save();
+  CX.globalAlpha=Math.max(0,p.life);
+  CX.translate(p.x,p.y);
+  CX.rotate(p.rot*Math.PI/180);
+  if(p.t==='petal'){
+    CX.fillStyle=p.col; CX.shadowColor=p.col; CX.shadowBlur=4;
+    CX.beginPath(); CX.ellipse(0,0,p.sz,p.sz*.55,0,0,Math.PI*2); CX.fill();
+  } else if(p.t==='heart'){
+    CX.fillStyle=p.col; CX.shadowColor=p.col; CX.shadowBlur=9;
+    const s=p.sz;
+    CX.beginPath();
+    CX.moveTo(0,s*.15);
+    CX.bezierCurveTo(-s*.55,-s*.35,-s,s*.15,0,s*.75);
+    CX.bezierCurveTo(s,s*.15,s*.55,-s*.35,0,s*.15);
+    CX.fill();
+  } else if(p.t==='spark'){
+    CX.strokeStyle=p.col; CX.shadowColor=p.col; CX.shadowBlur=6; CX.lineWidth=1.5;
+    for(let j=0;j<4;j++){
+      const a=j/4*Math.PI*2; const l=p.sz*(j%2?1:.55);
+      CX.beginPath(); CX.moveTo(0,0); CX.lineTo(Math.cos(a)*l,Math.sin(a)*l); CX.stroke();
+    }
+    CX.fillStyle=p.col; CX.beginPath(); CX.arc(0,0,1.5,0,Math.PI*2); CX.fill();
+  } else if(p.t==='ff'){
+    const g=Math.sin(p.gp)*.5+.5;
+    const gr=CX.createRadialGradient(0,0,0,0,0,p.gsz*g);
+    gr.addColorStop(0,`rgba(255,240,120,${g*.88})`);
+    gr.addColorStop(1,'rgba(255,240,120,0)');
+    CX.fillStyle=gr; CX.beginPath(); CX.arc(0,0,p.gsz*g,0,Math.PI*2); CX.fill();
+    CX.fillStyle='#FFFDE7'; CX.shadowColor='#FFE566'; CX.shadowBlur=6;
+    CX.beginPath(); CX.arc(0,0,2,0,Math.PI*2); CX.fill();
+  }
+  CX.restore();
+}
+
+// ── MUSIC ─────────────────────────────────────────────────
+$('music-btn').addEventListener('click',()=>{
+  S.music=!S.music;
+  $('music-btn').textContent=S.music?'🔊':'🎵';
+  S.music?startMusic():stopMusic();
+});
+
+function startMusic(){
+  try{
+    S.audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const ctx=S.audioCtx;
+    S.musicGain=ctx.createGain();
+    S.musicGain.gain.setValueAtTime(0,ctx.currentTime);
+    S.musicGain.gain.linearRampToValueAtTime(.14,ctx.currentTime+2.5);
+    S.musicGain.connect(ctx.destination);
+    // Reverb
+    const conv=ctx.createConvolver();
+    const bsz=ctx.sampleRate*3.5;
+    const rb=ctx.createBuffer(2,bsz,ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d=rb.getChannelData(c); for(let s=0;s<bsz;s++) d[s]=(Math.random()*2-1)*Math.pow(1-s/bsz,2.2); }
+    conv.buffer=rb;
+    const rg=ctx.createGain(); rg.gain.value=.28;
+    conv.connect(rg); rg.connect(S.musicGain);
+    function note(f,t,d,v){
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(v*.08,t+.12);
+      g.gain.exponentialRampToValueAtTime(v*.02,t+d*.75);
+      g.gain.linearRampToValueAtTime(.001,t+d);
+      o.connect(g); g.connect(S.musicGain); g.connect(conv);
+      o.start(t); o.stop(t+d+.05);
+    }
+    const mel=[[440,.6],[392,.4],[440,.3],[523.25,.7],[493.88,.4],[440,.9],[392,.3],[349.23,.6],[392,.4],[440,.4],[493.88,.6],[440,.9],[392,.4],[349.23,.4],[329.63,.7],[293.66,.4],[329.63,.4],[349.23,.4],[392,.6],[440,.9]];
+    function loop(){
+      if(!S.music) return;
+      let t=ctx.currentTime+.1;
+      [261.63,329.63,392].forEach(f=>{ note(f*.5,t,4,.38); note(f*.5,t+4,4,.28); });
+      let off=0;
+      mel.forEach(([f,d])=>{ note(f,t+off,d,.62); off+=d; });
+      setTimeout(loop,(off+.6)*1000);
+    }
+    loop();
+  }catch(e){ console.warn('Audio unavailable'); }
+}
+
+function stopMusic(){
+  if(S.audioCtx&&S.musicGain){
+    try{
+      S.musicGain.gain.linearRampToValueAtTime(0,S.audioCtx.currentTime+1.5);
+      setTimeout(()=>{ try{S.audioCtx.close();}catch(e){} S.audioCtx=null; },2000);
+    }catch(e){}
+  }
+}
+
+// ── MODALS ────────────────────────────────────────────────
+function openM(id){ $(id).classList.add('open'); }
+function closeM(id){ $(id).classList.remove('open'); }
+window.openM=openM; window.closeM=closeM;
+
+$$('.moverlay').forEach(m=>{ m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.moverlay.open').forEach(m=>m.classList.remove('open')); });
+
+// ── 100 REASONS ───────────────────────────────────────────
+const REASONS=[
+  "Your beautiful, contagious laughter","The way your eyes sparkle when you smile","Your incredible, genuine kindness","How you make everyone feel special","Your thoughtfulness in small gestures","The way you find beauty everywhere","Your strength in difficult moments","Your gentleness and compassion","The warmth you carry everywhere","Your creative and beautiful mind","How you always find hope","Your wonderful sense of humor","The way you dance freely","Your beautiful dreams and goals","How deeply you care for others","Your resilience and quiet courage","How the world brightens with you","Your honesty and authenticity","How you never stop growing","Your incredible patience","The way you truly listen","Your deep love of beauty","How you make moments sacred","Your radiant, warm energy","How your presence calms storms","Your grace in all things","How you inspire everyone around you","Your beautiful heart that loves freely","The way you love without conditions","Your wonderful imagination","How you relentlessly chase your dreams","Your extraordinary empathy","How you make strangers feel like family","Your pure and beautiful soul","How you bring light into darkness","Your stunning intelligence","How you remember the little details","Your magnetic, joyful personality","How you make every place more beautiful","Your endless, quiet generosity","How you follow your passions fearlessly","Your incredible capacity for love","How you face hard things with grace","Your joyful and playful spirit","How you find magic in ordinary life","Your beautiful, creative hands","How you make me believe in love","Your adventurous and open heart","How you make the world feel safe","Your deep, quiet wisdom","How you are both strong and tender","Your dazzling curiosity about life","How you grow through everything","Your beautiful vulnerability","How you love both rain and sunshine","Your extraordinary, generous heart","How you make days unforgettable","Your infectious, genuine joy","How you forgive so gracefully","Your beautiful love of nature","How your eyes light up with passion","Your elegant, effortless taste","How every meal feels like a celebration","Your amazing, steady work ethic","How you support everyone around you","Your eyes that hold entire worlds","How you never lose your childlike wonder","Your breathtaking, perfect smile","How you make silence feel comfortable","Your graceful, lovely handwriting","How you make people feel truly heard","Your radiant and undeniable goodness","How you celebrate others' happiness","Your stunning creativity","How you grow more beautiful every day","Your tender, loving heart","How you hold onto what truly matters","Your beautiful, steadfast faith","How you paint the world with kindness","Your graceful, peaceful spirit","How you are both the storm and the rainbow","Your pure and honest intentions","How you make my world feel complete","Your irreplaceable, beautiful presence","How you see the best in everyone","Your amazing inner strength","How you never stop learning and growing","Your beautiful, deep sensitivity","How you make love look effortless","Your gorgeous and generous heart","How you bring peace everywhere you go","Your wonderful, beautiful spontaneity","How you make me want to be better","Your extraordinary, all-encompassing love","How you make mornings worth waking for","Your beautiful, fearless authenticity","How you shine from the inside out","Your incredible courage to be yourself","How you make the whole world feel like home","Simply because you are YOU — entirely, perfectly, wonderfully you 💛"
+];
+
+window.genReasons=function(){
+  if(S.reasonsDone) return; S.reasonsDone=true;
+  const g=$('rgrid');
+  REASONS.forEach((r,i)=>{
+    const d=document.createElement('div');
+    d.className='ri';
+    d.innerHTML=`<span class="rn">#${i+1}</span><span class="rt">${r}</span>`;
+    d.style.cssText='opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;';
+    g.appendChild(d);
+    setTimeout(()=>{ d.style.opacity='1'; d.style.transform='translateY(0)'; },i*25);
+  });
+};
+
+// ── SMILE MISSIONS ────────────────────────────────────────
+const MISSIONS=[
+  {t:"The Mirror Mission",b:"Stand in front of a mirror today, look yourself in the eyes and say: 'I am enough. I am beautiful. Today is mine.' Then smile — because every word is true."},
+  {t:"The Gratitude Walk",b:"Take a short walk today and find three beautiful things you've never noticed before. Touch a flower, breathe the air, remember: the world is full of small miracles waiting to be noticed."},
+  {t:"The Kindness Drop",b:"Send someone an unexpected kind message today — not because you have to, but because you can. Your words have the power to change someone's entire day."},
+  {t:"The Deep Breath",b:"Pause for 60 seconds today. Close your eyes. Breathe slowly. Picture somewhere beautiful. Remember: this moment, right here, belongs entirely to you."},
+  {t:"The Joy List",b:"Write down three things that make you genuinely happy — no matter how small. Then do at least one of them before the day ends. You deserve joy today."},
+  {t:"The Self-Love Treat",b:"Do something purely for yourself today — a favorite snack, a long bath, your favorite song on repeat. You deserve to be treated with the same gentleness you give to everyone else."},
+  {t:"The Smile Chain",b:"Smile at three people today. Not because you owe anyone anything, but because your smile genuinely makes the world better. Watch what happens when you give light freely."},
+];
+window.loadMission=function(){
+  const m=MISSIONS[0|Math.random()*MISSIONS.length];
+  $('sm-title').textContent='🎯 '+m.t;
+  $('sm-body').textContent=m.b;
+};
+
+// ── GRAND FINALE ──────────────────────────────────────────
+function triggerFinale(){
+  if(S.finDone) return; S.finDone=true;
+  // Bloom tree
+  $('tree-bloom').style.opacity='1';
+  $('tree-leaves').style.cssText='opacity:0;transition:opacity 1.5s ease;';
+  // Fireflies
+  for(let i=0;i<45;i++) setTimeout(()=>{
+    spawnFirefly(window.innerWidth/2+(Math.random()-.5)*320, window.innerHeight*.42+(Math.random()-.5)*180);
+  },i*130);
+  // Hearts + sparkles
+  for(let i=0;i<10;i++) setTimeout(()=>{
+    burst(window.innerWidth/2+(Math.random()-.5)*220,window.innerHeight*.38+(Math.random()-.5)*90,12,'heart');
+    burst(window.innerWidth/2+(Math.random()-.5)*280,window.innerHeight*.42,8,'sparkle');
+  },i*380);
+  // Finale butterflies
+  for(let i=0;i<14;i++) setTimeout(()=>{
+    const fb=document.createElement('div');
+    const hue=Math.random()*360;
+    fb.style.cssText=`position:fixed;left:-80px;top:${8+Math.random()*82}vh;z-index:50;pointer-events:none;animation:finfly ${5+Math.random()*4}s linear forwards;filter:hue-rotate(${hue}deg);`;
+    fb.innerHTML=`<svg width="44" height="38" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg"><g class="bsvg"><ellipse class="wl" cx="38" cy="38" rx="34" ry="25" fill="#FFB5C8" opacity=".88" transform-origin="60 52"/><ellipse class="wl" cx="40" cy="65" rx="23" ry="15" fill="#FFACCC" opacity=".75" transform-origin="60 52"/><ellipse class="wr" cx="82" cy="38" rx="34" ry="25" fill="#FFB5C8" opacity=".88" transform-origin="60 52"/><ellipse class="wr" cx="80" cy="65" rx="23" ry="15" fill="#FFACCC" opacity=".75" transform-origin="60 52"/><ellipse cx="60" cy="52" rx="5" ry="20" fill="#C8860A"/></g></svg>`;
+    document.body.appendChild(fb);
+    setTimeout(()=>fb.remove(),11000);
+  },i*500);
+  setTimeout(()=>openM('finmod'),3200);
+}
+
+// ── PERIODIC SPARKLES ─────────────────────────────────────
+setInterval(()=>{
+  burst(window.innerWidth*.5+(Math.random()-.5)*60,window.innerHeight*.28+(Math.random()-.5)*38,3,'sparkle');
+},2800);
+
+// Welcome sparkle after load
+setTimeout(()=>{ burst(window.innerWidth/2,32,6,'sparkle'); },4500);
+
+</script>
+</body>
+</html>
